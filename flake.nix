@@ -92,6 +92,9 @@
             "--with-libgsasl"
             "--with-ca-embed=${pkgs.buildPackages.cacert}/etc/ssl/certs/ca-bundle.crt"
           ];
+          passthru = (old.passthru or { }) // {
+            unpinComponents = (old.passthru.unpinComponents or [ ]) ++ [ pkgs.buildPackages.cacert ];
+          };
           preConfigure = (old.preConfigure or "") + ''
             configureFlagsArray+=("--disable-shared")
           '';
